@@ -15,6 +15,7 @@ import { getService, services } from "../../_data/services";
 import styles from "../../test.module.css";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd, faqJsonLd, pageMetadata, serviceJsonLd, serviceOgImage } from "@/lib/seo";
+import { getNoteArticles, NOTE_PROFILE_URL } from "@/lib/note";
 
 type AccentStyle = CSSProperties & {
   "--service-accent": string;
@@ -69,6 +70,8 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
     "--service-accent": service.accent,
     "--service-soft": service.accentSoft,
   };
+  // 代表のnoteから、このサービスに関係する記事を取得する(1日1回更新)
+  const noteArticles = await getNoteArticles(service.noteKeywords ?? []);
   const relatedServices = service.related
     .map((relatedSlug) => getService(relatedSlug))
     .filter((relatedService) => relatedService !== undefined);
@@ -317,6 +320,35 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
             className={styles.primaryButton}
           >
             見本を見る（別タブで開きます） <b aria-hidden="true">{"↗\uFE0E"}</b>
+          </a>
+        </section>
+      )}
+
+      {noteArticles.length > 0 && (
+        <section className={styles.noteColumnSection}>
+          <div className={styles.detailSectionHeading}>
+            <p className={styles.sectionLabel}>COLUMN</p>
+            <h2>関連コラム。</h2>
+            <p>代表の小脇が、noteで実際の事例や調べたことを書いています。</p>
+          </div>
+          <ul className={styles.noteColumnList}>
+            {noteArticles.map((article) => (
+              <li key={article.url}>
+                <a href={article.url} target="_blank" rel="noopener noreferrer">
+                  {article.thumbnail && (
+                    <Image src={article.thumbnail} alt="" width={800} height={418} unoptimized />
+                  )}
+                  <time dateTime={article.dateISO}>{article.dateISO.replace(/-/g, ".")}</time>
+                  <h3>{article.title}</h3>
+                  <span>
+                    noteで読む <b aria-hidden="true">{"↗\uFE0E"}</b>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a href={NOTE_PROFILE_URL} target="_blank" rel="noopener noreferrer" className={styles.noteColumnMore}>
+            noteの記事をもっと見る <b aria-hidden="true">{"↗\uFE0E"}</b>
           </a>
         </section>
       )}

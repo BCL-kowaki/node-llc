@@ -52,6 +52,7 @@ ${serviceLines}
 
 - [全サービスの詳細（llms-full.txt）](${SITE_URL}/llms-full.txt): 支援内容・進め方・よくある質問まで含めた全文
 - [お知らせ](${SITE_URL}/news): 公式なお知らせ
+- [代表のnote（こわっきー｜AIと開発と日常。）](https://note.com/kowackey13824): AI活用・開発・セキュリティについてのコラム
 - 各ページは \`Accept: text/markdown\` を付けて取得すると Markdown で返ります。
 `;
 }

@@ -23,7 +23,14 @@ export const COMPANY = {
   },
   description:
     "福岡市の合同会社node。FDE伴走、システム開発、Webサイト制作、広告運用、LINE構築、動画制作、AI活用支援、セキュリティ診断を、ひとつの窓口でまとめて引き受けます。",
-  sameAs: ["https://note.com/kowackey13824"],
+} as const;
+
+// 代表者。noteやSNSの筆者と同じ人物だと検索エンジン・AIが結びつけられるよう、アカウントを並べる
+export const FOUNDER = {
+  name: "小脇 拓哉",
+  alternateName: "こわっきー",
+  jobTitle: "代表",
+  sameAs: ["https://note.com/kowackey13824", "https://www.instagram.com/kowackey13824/"],
 } as const;
 
 // 既定のOGP画像(SNS・AI検索のプレビューで使う)
@@ -86,7 +93,7 @@ export function organizationJsonLd(services: Service[]): JsonLd {
     email: COMPANY.email,
     telephone: COMPANY.telephone,
     foundingDate: COMPANY.foundingDate,
-    founder: { "@type": "Person", name: COMPANY.founder },
+    founder: founderJsonLd(),
     address: {
       "@type": "PostalAddress",
       postalCode: COMPANY.address.postalCode,
@@ -99,7 +106,6 @@ export function organizationJsonLd(services: Service[]): JsonLd {
       { "@type": "City", name: "福岡市" },
       { "@type": "Country", name: "日本" },
     ],
-    sameAs: COMPANY.sameAs,
     knowsAbout: services.map((service) => service.title),
     hasOfferCatalog: {
       "@type": "OfferCatalog",
@@ -109,6 +115,19 @@ export function organizationJsonLd(services: Service[]): JsonLd {
         itemOffered: { "@id": `${SITE_URL}/services/${service.slug}#service` },
       })),
     },
+  };
+}
+
+export function founderJsonLd(): JsonLd {
+  return {
+    "@type": "Person",
+    "@id": `${SITE_URL}/#founder`,
+    name: FOUNDER.name,
+    alternateName: FOUNDER.alternateName,
+    jobTitle: FOUNDER.jobTitle,
+    url: `${SITE_URL}/company`,
+    worksFor: { "@id": organizationId },
+    sameAs: FOUNDER.sameAs,
   };
 }
 

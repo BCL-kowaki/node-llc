@@ -77,6 +77,8 @@ export type Service = {
   sample?: ServiceSample;
   /** サービス詳細ページの「支援内容」の後に表示する、確認する観点などの一覧(任意) */
   focus?: ServiceFocus;
+  /** 代表のnoteから「関連コラム」として表示する記事の、タイトルのキーワード(任意) */
+  noteKeywords?: string[];
   idealFor: string[];
   faqs: Array<{ question: string; answer: string }>;
   /** 料金ページとサービス詳細に表示する料金の目安 */
@@ -449,6 +451,7 @@ export const services: Service[] = [
         note: "LINE公式アカウントの配信料金やCloudflareの利用料は別にかかります。",
       },
     ],
+    noteKeywords: ["LINEハーネス", "L Harness", "Lハーネス"],
     related: ["system-development", "advertising-operations"],
   },
   {
@@ -705,6 +708,7 @@ export const services: Service[] = [
       { label: "改修", amount: "ASK", note: "詳細診断の内容をもとにお見積もりします。再診断を含みます。" },
       { label: "定期診断", amount: "月9,800円" },
     ],
+    noteKeywords: ["セキュリティ", "脆弱性", "バイブコーディング", "RLS", "情報漏えい", "情報漏洩"],
     related: ["system-development", "ai-enablement"],
   },
 ];
