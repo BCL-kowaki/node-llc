@@ -3397,3 +3397,77 @@
     margin-left: 0;
   }
 }
+
+/* サービス詳細: 確認する観点などの一覧(セキュリティ診断の「診断する6つの分野」など) */
+.focusSection {
+  padding: 130px clamp(24px, 7vw, 100px);
+  background: var(--paper-deep);
+}
+
+.focusList {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(24px, 3vw, 48px);
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--ink);
+  list-style: none;
+}
+
+.focusList li {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 34px 0 38px;
+  border-bottom: 1px solid var(--line);
+}
+
+.focusList li > span {
+  color: var(--service-accent);
+  font-family: var(--font-heading), sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.focusList h3 {
+  margin: 0;
+  font-size: 26px;
+  letter-spacing: -0.04em;
+  line-height: 1.3;
+}
+
+.focusList li > p {
+  margin: 0;
+  color: rgba(20, 20, 20, 0.66);
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+.focusList li > small {
+  margin-top: auto;
+  color: rgba(20, 20, 20, 0.5);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+@media (max-width: 1080px) {
+  .focusList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 800px) {
+  .focusSection {
+    padding-block: 90px;
+  }
+
+  .focusList {
+    grid-template-columns: 1fr;
+  }
+
+  .focusList h3 {
+    font-size: 22px;
+  }
+}

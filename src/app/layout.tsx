@@ -3,6 +3,10 @@ import Script from "next/script";
 import { Josefin_Sans, M_PLUS_1p } from "next/font/google";
 import "./globals.css";
 import VideoBackground from "@/components/VideoBackground";
+import JsonLd from "@/components/JsonLd";
+import { services } from "@/app/(main)/_data/services";
+import { COMPANY, DEFAULT_OG_IMAGE, organizationJsonLd, websiteJsonLd } from "@/lib/seo";
+import { SITE_URL } from "@/lib/site-pages";
 
 const GA_MEASUREMENT_ID = "G-Q5KVJVYC7Y";
 
@@ -18,10 +22,27 @@ const mPlus1p = M_PLUS_1p({
   weight: ["100", "300", "400", "500", "700", "800", "900"],
 });
 
+// サイト全体の既定のメタ情報。各ページの title・description・canonical で上書きする
 export const metadata: Metadata = {
-  title: "合同会社node - FDE型AI実装パートナー",
-  description:
-    "顧客の現場に入り込み、生成AI・LLM・AIエージェントを業務成果につなげるFDE型AI実装パートナー。企画、開発、運用、定着までまとめて引き受けます。",
+  metadataBase: new URL(SITE_URL),
+  title: "合同会社node｜福岡のAI活用・システム開発・Web制作・セキュリティ診断",
+  description: COMPANY.description,
+  applicationName: COMPANY.name,
+  openGraph: {
+    type: "website",
+    locale: "ja_JP",
+    siteName: COMPANY.name,
+    images: [{ url: DEFAULT_OG_IMAGE, width: 1200, height: 630, alt: COMPANY.name }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: [DEFAULT_OG_IMAGE],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+  },
 };
 
 export default function RootLayout({
@@ -34,6 +55,8 @@ export default function RootLayout({
     // 適用させない(遷移時に逆スクロールして見える問題の対策)。ページ内アンカーは従来どおり滑らか
     <html lang="ja" data-scroll-behavior="smooth">
       <body className={`${josefinSans.variable} ${mPlus1p.variable}`}>
+        {/* 会社とサイトの構造化データ(検索エンジン・AI検索が会社情報を正しく読み取るため) */}
+        <JsonLd data={[organizationJsonLd(services), websiteJsonLd()]} />
         {/* Google Analytics (gtag.js) */}
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}

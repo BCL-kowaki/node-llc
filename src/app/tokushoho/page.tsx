@@ -1,8 +1,13 @@
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 
-export const metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "特定商取引法に基づく表記 | 合同会社node",
-};
+  description:
+    "合同会社nodeの特定商取引法に基づく表記です。",
+  path: "/tokushoho",
+});
 
 export default function TokushohoPage() {
   return (

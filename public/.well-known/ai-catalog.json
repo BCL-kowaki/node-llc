@@ -13,7 +13,20 @@
       "representativeQueries": [
         "合同会社nodeのサービス内容を知りたい",
         "福岡でAI導入を伴走支援してくれる会社を探している",
-        "合同会社nodeへの問い合わせ方法を知りたい"
+        "合同会社nodeへの問い合わせ方法を知りたい",
+        "福岡でWebアプリの脆弱性診断を頼める会社を探している",
+        "AIで作ったアプリのセキュリティ診断を安く受けたい",
+        "合同会社nodeの料金を知りたい"
+      ]
+    },
+    {
+      "identifier": "urn:air:node-llc.com:llms-txt",
+      "displayName": "合同会社node 会社とサービスの要約（llms.txt）",
+      "type": "text/markdown",
+      "url": "https://node-llc.com/llms.txt",
+      "representativeQueries": [
+        "合同会社nodeはどんな会社か",
+        "合同会社nodeのサービスと料金の一覧"
       ]
     }
   ]

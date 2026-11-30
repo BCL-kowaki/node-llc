@@ -9,10 +9,13 @@ description: 合同会社nodeのサービス内容、会社情報、お知らせ
 
 ## 情報を調べる
 
+- 会社とサービスの要約: https://node-llc.com/llms.txt （全文は https://node-llc.com/llms-full.txt ）
 - ページ一覧: https://node-llc.com/sitemap.xml
 - 各ページは `Accept: text/markdown` を付けて取得すると Markdown で返ります。
 - サービス詳細: `https://node-llc.com/services/<slug>`
 - 会社情報: https://node-llc.com/company
+- 料金の目安: https://node-llc.com/price
+- セキュリティ診断（Webアプリの脆弱性診断）: https://node-llc.com/services/security-diagnosis
 - お知らせ: https://node-llc.com/news
 
 ## 問い合わせを案内する

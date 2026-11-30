@@ -1,6 +1,8 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowTrendUp, faCubes, faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";
+import type { Metadata } from "next";
 import Link from "next/link";
+import { pageMetadata } from "@/lib/seo";
 import AnchorButton from "./_components/AnchorButton";
 import ContactCta from "./_components/ContactCta";
 import HashScrollOnMount from "./_components/HashScrollOnMount";
@@ -10,6 +12,13 @@ import SiteFooter from "./_components/SiteFooter";
 import SiteHeader from "./_components/SiteHeader";
 import { services } from "./_data/services";
 import styles from "./test.module.css";
+
+export const metadata: Metadata = pageMetadata({
+  title: "合同会社node｜福岡のAI活用・システム開発・Web制作・セキュリティ診断",
+  description:
+    "福岡市の合同会社nodeは、FDE伴走、システム開発、Webサイト制作、広告運用、LINE構築、動画制作、AI活用支援、セキュリティ診断を、ひとつの窓口でまとめて引き受けます。何から手をつけるかが決まっていなくても、丸投げでご相談ください。",
+  path: "/",
+});
 
 const approachItems = [
   {

@@ -1,8 +1,13 @@
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 
-export const metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "プライバシーポリシー | 合同会社node",
-};
+  description:
+    "合同会社nodeの個人情報の取り扱いについて定めたプライバシーポリシーです。",
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (

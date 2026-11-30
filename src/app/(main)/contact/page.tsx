@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import ContactForm from "../_components/ContactForm";
 import ParticleField from "../_components/ParticleField";
@@ -6,10 +7,12 @@ import SiteFooter from "../_components/SiteFooter";
 import SiteHeader from "../_components/SiteHeader";
 import styles from "../test.module.css";
 
-export const metadata: Metadata = {
-  title: "お問い合わせ | 合同会社node",
-  description: "合同会社nodeへのご相談・お問い合わせはこちらから。",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "お問い合わせ・無料相談 | 合同会社node",
+  description:
+    "合同会社nodeへのご相談・お問い合わせはこちらから。AI活用、システム開発、Web制作、広告運用、LINE構築、動画制作、セキュリティ診断のご相談を、要件が固まる前から受け付けています。",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (

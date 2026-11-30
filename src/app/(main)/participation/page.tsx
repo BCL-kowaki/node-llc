@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
@@ -9,10 +10,12 @@ import SiteHeader from "../_components/SiteHeader";
 import { works } from "../_data/works";
 import styles from "../test.module.css";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "参画プロジェクト | 合同会社node",
-  description: "合同会社nodeが参画している、サービス開発・Webサイト制作・ブランドづくりのプロジェクトをご紹介します。",
-};
+  description:
+    "合同会社nodeが参画している、サービス開発・Webサイト制作・ブランドづくりのプロジェクトをご紹介します。",
+  path: "/participation",
+});
 
 type SoftStyle = CSSProperties & { "--work-soft": string; "--work-accent": string };
 

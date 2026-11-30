@@ -44,6 +44,7 @@ const nextConfig: NextConfig = {
               '</.well-known/agent-skills/index.json>; rel="describedby"; type="application/json"',
               '</.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/json"',
               '</sitemap.xml>; rel="sitemap"; type="application/xml"',
+              '</llms.txt>; rel="describedby"; type="text/markdown"',
               '</>; rel="alternate"; type="text/markdown"',
             ].join(", "),
           },

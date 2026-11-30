@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import ContactCta from "../_components/ContactCta";
 import ParticleField from "../_components/ParticleField";
@@ -7,11 +8,12 @@ import SiteHeader from "../_components/SiteHeader";
 import { services } from "../_data/services";
 import styles from "../test.module.css";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "料金 | 合同会社node",
   description:
-    "WEBサイト制作10万円〜、LP10万円〜、LINEハーネス導入5万円〜、AI研修 半日5万円〜、動画制作1本2万円〜。合同会社nodeの料金の目安です（税別）。",
-};
+    "セキュリティ診断1万円〜、WEBサイト制作10万円〜、LP10万円〜、広告運用 月5万円〜、LINEハーネス導入5万円〜、AI研修 半日5万円〜、動画制作1本2万円〜。合同会社nodeの料金の目安です（税別）。",
+  path: "/price",
+});
 
 // 料金の注意書き(料金ページの末尾に表示する)
 const priceNotes = [

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import SiteFooter from "../../../_components/SiteFooter";
@@ -6,10 +7,12 @@ import SiteHeader from "../../../_components/SiteHeader";
 import { getService } from "../../../_data/services";
 import styles from "../../../test.module.css";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "デモサイト一覧 | 合同会社node",
-  description: "合同会社nodeが制作したWebサイトのデモをご覧いただけます。",
-};
+  description:
+    "合同会社nodeが制作したWebサイトのデモをご覧いただけます。",
+  path: "/services/web-production/demos",
+});
 
 export default function WebProductionDemosPage() {
   const demos = getService("web-production")?.demos ?? [];

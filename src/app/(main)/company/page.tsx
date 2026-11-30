@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import ContactCta from "../_components/ContactCta";
@@ -11,10 +12,12 @@ import styles from "../test.module.css";
 // 粒子の色(MESSAGEセクションでも色を変えず、青のまま見せる)
 const PARTICLE_BLUE: [number, number, number] = [30, 92, 190];
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "会社概要 | 合同会社node",
-  description: "合同会社nodeの代表メッセージと会社概要をご紹介します。",
-};
+  description:
+    "福岡市中央区の合同会社node（2026年3月設立、代表 小脇拓哉）の代表メッセージと会社概要です。AI活用、システム開発、Web制作、広告運用、LINE構築、動画制作、セキュリティ診断をまとめて引き受けています。",
+  path: "/company",
+});
 
 export default function CompanyPage() {
   return (
@@ -99,7 +102,7 @@ export default function CompanyPage() {
             <dt>事業内容</dt>
             <dd>
               FDE型AI実装支援 / AIエージェント開発 / 業務フロー再設計 / AI研修・定着支援 /
-              システム開発 / Web制作・広告運用 / LINE構築 / 動画制作 / Webマーケティング・コンサルティング
+              システム開発 / Web制作・広告運用 / LINE構築 / 動画制作 / セキュリティ診断（脆弱性診断） / Webマーケティング・コンサルティング
             </dd>
           </div>
         </dl>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import NoteBanner from "../_components/NoteBanner";
 import ParticleField from "../_components/ParticleField";
@@ -7,10 +8,12 @@ import SiteHeader from "../_components/SiteHeader";
 import { newsPosts } from "../_data/news";
 import styles from "../test.module.css";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "お知らせ | 合同会社node",
-  description: "合同会社nodeからの公式なお知らせ一覧です。",
-};
+  description:
+    "合同会社nodeからの公式なお知らせと、AIに関するニュースの一覧です。",
+  path: "/news",
+});
 
 export default function NewsPage() {
   return (

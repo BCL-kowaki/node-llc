@@ -6,7 +6,7 @@
       "type": "skill-md",
       "description": "合同会社nodeのサービス内容、会社情報、お知らせを調べ、問い合わせ先を案内するときに使う。",
       "url": "https://node-llc.com/.well-known/agent-skills/node-llc-site/SKILL.md",
-      "digest": "sha256:dabf19f16ef41b0e67f3891e028e5d5baefb232209cec39a98263678dea7e6e8"
+      "digest": "sha256:37c0b06f072b619f49a45d1f78b7968b9e17154741d7a0a21caba18e2c8a869c"
     }
   ]
 }

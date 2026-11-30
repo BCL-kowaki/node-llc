@@ -13,6 +13,8 @@ import SiteFooter from "../../_components/SiteFooter";
 import SiteHeader from "../../_components/SiteHeader";
 import { getService, services } from "../../_data/services";
 import styles from "../../test.module.css";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd, faqJsonLd, pageMetadata, serviceJsonLd, serviceOgImage } from "@/lib/seo";
 
 type AccentStyle = CSSProperties & {
   "--service-accent": string;
@@ -47,22 +49,12 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
     return {};
   }
 
-  const title = service.seoTitle ?? `${service.title} | 合同会社node`;
-
-  return {
-    title,
-    description: service.description,
-    openGraph: {
-      title,
-      description: service.description,
-      images: [],
-    },
-    twitter: {
-      title,
-      description: service.description,
-      images: [],
-    },
-  };
+  return pageMetadata({
+    title: service.seoTitle ?? `${service.title} | 合同会社node`,
+    description: service.seoDescription ?? service.description,
+    path: `/services/${service.slug}`,
+    image: serviceOgImage(service.slug),
+  });
 }
 
 export default async function ServiceDetailPage({ params }: ServicePageProps) {
@@ -83,6 +75,18 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
 
   return (
     <main className={styles.site} style={accentStyle}>
+      {/* サービス・よくある質問・パンくずの構造化データ(検索結果とAIの回答で正しく引用されるため) */}
+      <JsonLd
+        data={[
+          serviceJsonLd(service),
+          faqJsonLd(service.faqs),
+          breadcrumbJsonLd([
+            { name: "TOP", path: "/" },
+            { name: "サービス", path: "/#services" },
+            { name: service.title, path: `/services/${service.slug}` },
+          ]),
+        ]}
+      />
       {/* メインビジュアルの白い下地(粒子キャンバスより背面) */}
       <div className={styles.heroWhiteBackdrop} data-hero-backdrop aria-hidden="true" />
       <ParticleField colorFrom={hexToRgb(service.accent)} heroOnly />
@@ -207,6 +211,26 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
           ))}
         </div>
       </section>
+
+      {service.focus && (
+        <section className={styles.focusSection}>
+          <div className={styles.detailSectionHeading}>
+            <p className={styles.sectionLabel}>{service.focus.label}</p>
+            <h2>{service.focus.heading}</h2>
+            <p>{service.focus.lead}</p>
+          </div>
+          <ol className={styles.focusList}>
+            {service.focus.items.map((item, index) => (
+              <li key={item.title}>
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+                {item.note && <small>{item.note}</small>}
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
 
       <section className={styles.deliverablesSection}>
         <div>

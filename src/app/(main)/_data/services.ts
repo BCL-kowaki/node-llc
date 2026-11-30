@@ -21,6 +21,14 @@ export type ServiceCase = {
   image: string;
 };
 
+export type ServiceFocus = {
+  /** 英字の小見出し(例: CHECK AREAS) */
+  label: string;
+  heading: string;
+  lead: string;
+  items: Array<{ title: string; description: string; note?: string }>;
+};
+
 export type ServiceSample = {
   title: string;
   description: string;
@@ -42,6 +50,12 @@ export type Service = {
   title: string;
   /** 検索結果に出すページタイトル(任意)。未指定なら「{title} | 合同会社node」 */
   seoTitle?: string;
+  /** 検索結果に出す説明文(任意)。未指定なら description を使う */
+  seoDescription?: string;
+  /** 構造化データ用の別名(検索で使われる言い換え。任意) */
+  alternateNames?: string[];
+  /** 構造化データ用のサービスの種類(任意)。未指定なら title */
+  serviceType?: string;
   titleParts: string[];
   englishTitle: string;
   cardCopy: string;
@@ -61,6 +75,8 @@ export type Service = {
   cases?: ServiceCase[];
   /** サービス詳細ページの「進め方」直後に表示する見本(外部ページへのリンク。任意) */
   sample?: ServiceSample;
+  /** サービス詳細ページの「支援内容」の後に表示する、確認する観点などの一覧(任意) */
+  focus?: ServiceFocus;
   idealFor: string[];
   faqs: Array<{ question: string; answer: string }>;
   /** 料金ページとサービス詳細に表示する料金の目安 */
@@ -74,6 +90,7 @@ export const services: Service[] = [
     slug: "fde-partner",
     code: "FDE",
     title: "FDE伴走パートナー",
+    seoTitle: "FDE伴走パートナー｜AI導入・DXを現場で形にする外部エンジニア | 合同会社node",
     titleParts: ["FDE伴走", "パートナー"],
     englishTitle: "FORWARD DEPLOYED ENGINEERING",
     cardCopy: "「作って終わり」の外注ではなく、チームの一員として現場に入り込む。課題の発見から実装・定着まで、まるごと引き受けます。",
@@ -117,6 +134,7 @@ export const services: Service[] = [
     slug: "system-development",
     code: "SYS",
     title: "システム開発",
+    seoTitle: "システム開発｜業務システム・Webアプリの受託開発（福岡） | 合同会社node",
     titleParts: ["システム開発"],
     englishTitle: "SYSTEM DEVELOPMENT",
     cardCopy: "散らばった情報と手作業を、現場にぴったり沿う仕組みへ。業務の整理から設計・開発・運用まで、丸ごとお任せください。",
@@ -180,13 +198,14 @@ export const services: Service[] = [
       { question: "公開後の保守もお願いできますか？", answer: "監視、障害対応、機能改善など、システムに必要な保守範囲を個別に設計します。" },
     ],
     prices: [{ label: "システム開発", amount: "ASK", note: "必要な機能と規模をうかがってお見積もりします。" }],
-    related: ["fde-partner", "ai-enablement"],
+    related: ["fde-partner", "security-diagnosis"],
   },
   {
     number: "03",
     slug: "web-production",
     code: "WEB",
     title: "WEBサイト制作",
+    seoTitle: "WEBサイト制作・LP制作は10万円から（福岡） | 合同会社node",
     titleParts: ["WEBサイト", "制作"],
     englishTitle: "WEB DESIGN & DEVELOPMENT",
     cardCopy: "きれいなだけのサイトでは、選ばれない。原稿も写真もまだない段階から丸ごと引き受け、問い合わせ・応募につながるサイトをつくります。",
@@ -283,6 +302,7 @@ export const services: Service[] = [
     slug: "advertising-operations",
     code: "ADS",
     title: "広告運用代行",
+    seoTitle: "Web広告の運用代行は月5万円から（福岡） | 合同会社node",
     titleParts: ["広告運用代行"],
     englishTitle: "DIGITAL ADVERTISING",
     cardCopy: "配信レポートだけでは、売上は動かない。訴求・LP・受注までの導線全体を見て、改善まで丸ごと引き受けます。",
@@ -436,6 +456,7 @@ export const services: Service[] = [
     slug: "video-production",
     code: "MOV",
     title: "動画制作／編集",
+    seoTitle: "動画制作・動画編集は1本2万円から（福岡） | 合同会社node",
     titleParts: ["動画制作／", "編集"],
     englishTitle: "VIDEO PRODUCTION",
     cardCopy: "3秒で閉じられるか、最後まで見られるか。企画から編集まで丸ごと任せられる、「伝わって、動かす」映像制作です。",
@@ -479,6 +500,7 @@ export const services: Service[] = [
     slug: "ai-enablement",
     code: "AI",
     title: "AI活用支援",
+    seoTitle: "AI活用支援｜生成AIの業務導入・AI研修・AIエージェント開発 | 合同会社node",
     titleParts: ["AI活用支援"],
     englishTitle: "AI ENABLEMENT",
     cardCopy: "「うちもAIを」の前に、どの業務で効果が出るのかを見極める。そこから現場への定着まで、丸ごとお任せください。",
@@ -518,14 +540,18 @@ export const services: Service[] = [
       { label: "AI研修", amount: "半日5万円〜" },
       { label: "伴走支援", amount: "ASK", note: "対象の業務と期間をうかがってお見積もりします。" },
     ],
-    related: ["fde-partner", "system-development"],
+    related: ["system-development", "security-diagnosis"],
   },
   {
     number: "08",
     slug: "security-diagnosis",
     code: "SEC",
     title: "セキュリティ診断",
-    seoTitle: "Webアプリの脆弱性診断・セキュリティ診断 | 合同会社node",
+    seoTitle: "脆弱性診断・セキュリティ診断は1万円から｜AIで作ったWebアプリに対応 | 合同会社node",
+    seoDescription:
+      "AIやノーコード（バイブコーディング）で作ったWebアプリの脆弱性診断を1万円から。Next.js・Supabase・Amplify・WordPress対応。OWASPに沿った6分野の評価とランク、ペネトレーションテスト、改修・再診断まで福岡の合同会社nodeが対応します。",
+    alternateNames: ["脆弱性診断", "Webアプリ診断", "ペネトレーションテスト", "ソースコード診断", "セキュリティ監査"],
+    serviceType: "Webアプリケーションの脆弱性診断",
     titleParts: ["セキュリティ", "診断"],
     englishTitle: "SECURITY ASSESSMENT",
     cardCopy: "AIでつくったアプリ、そのまま公開して大丈夫ですか。コードの診断から疑似攻撃テスト、見つかった穴の改修と再診断まで、丸ごとお任せください。",
@@ -533,7 +559,7 @@ export const services: Service[] = [
     description:
       "Next.js・Supabase・AWS Amplify・WordPressなどで作ったWebアプリの脆弱性を、AIによるコード診断と担当者の確認で洗い出します。同意をいただいたうえでの疑似攻撃テスト、改修、再診断、月1回の定期診断まで対応します。",
     overview:
-      "AIやノーコードで、誰でも早くアプリを作れるようになりました。その一方で、「ログインしなくても他人のデータが見える」「APIキーが画面に出ている」といった穴が、気づかれないまま公開されています。nodeはソースコードをAIで読み込んで怪しい箇所を洗い出し、重大な指摘は必ず担当者が確かめます。結果は6つの分野の点数とS〜Eの総合ランクで示すので、専門知識がなくても今の状態がひと目で分かります。診断して終わりではなく、改修と再診断まで同じチームで引き受けます。",
+      "脆弱性診断（セキュリティ診断）とは、Webアプリに、攻撃者に悪用されるおそれのある穴（脆弱性）が無いかを調べることです。AIやノーコードで、誰でも早くアプリを作れるようになりました。その一方で、「ログインしなくても他人のデータが見える」「APIキーが画面に出ている」といった穴が、気づかれないまま公開されています。nodeはソースコードをAIで読み込んで怪しい箇所を洗い出し、重大な指摘は必ず担当者が確かめます。結果は6つの分野の点数とS〜Eの総合ランクで示すので、専門知識がなくても今の状態がひと目で分かります。診断して終わりではなく、改修と再診断まで同じチームで引き受けます。",
     accent: "#c2357a",
     accentSoft: "#f9dcea",
     pains: [
@@ -560,6 +586,43 @@ export const services: Service[] = [
         description: "月1回の再診断で、機能の追加などで新しく生まれた危ない箇所だけをお知らせします。",
       },
     ],
+    focus: {
+      label: "CHECK AREAS",
+      heading: "診断する6つの分野。",
+      lead: "OWASP（Webセキュリティの国際的な非営利団体）やIPA（情報処理推進機構）の基準をもとに、6つの分野をそれぞれ100点満点で評価します。対応する主な技術は、Next.js、Supabase、AWS Amplify、Cloudflare、WordPressです。",
+      items: [
+        {
+          title: "アクセス制御",
+          description: "ログインしなくても他人のデータが見えないか、権限の確認に漏れが無いかを調べます。",
+          note: "OWASP Top 10「アクセス制御の不備」／OWASP ASVS",
+        },
+        {
+          title: "サーバーとデータの権限",
+          description: "SupabaseのRLS（行ごとの読み書き制限）やAmplifyの認可ルール、管理者用のキーの使い方を確かめます。",
+          note: "OWASP ASVS／OWASP API Security Top 10",
+        },
+        {
+          title: "入力と出力",
+          description: "SQLインジェクション、XSS（画面への悪いスクリプトの埋め込み）、ファイルのアップロードの扱いを確かめます。",
+          note: "OWASP Top 10「インジェクション」／IPA「安全なウェブサイトの作り方」",
+        },
+        {
+          title: "設定",
+          description: "通信の暗号化、セキュリティヘッダー、デバッグ機能の出しっぱなしなど、設定のミスを確かめます。",
+          note: "OWASP Top 10「セキュリティ設定のミス」",
+        },
+        {
+          title: "秘密情報",
+          description: "APIキーやデータベースの接続情報が、コードや画面に出ていないかを確かめます。",
+          note: "OWASP ASVS／CWE-798",
+        },
+        {
+          title: "可用性と費用",
+          description: "大量のアクセスで止まらないか、AIや外部APIの利用料が際限なく膨らまないかを確かめます。",
+          note: "OWASP API Security Top 10「リソース消費の制限なし」",
+        },
+      ],
+    },
     deliverables: [
       "6分野の点数とS〜Eの総合ランク",
       "診断レポート（公開版・詳細版）",
@@ -593,6 +656,26 @@ export const services: Service[] = [
       "見つかった問題の改修まで、まとめて任せたい",
     ],
     faqs: [
+      {
+        question: "脆弱性診断とペネトレーションテストの違いは何ですか？",
+        answer:
+          "脆弱性診断は、コードや設定を調べて危ない箇所を幅広く洗い出すものです。ペネトレーションテスト（疑似攻撃テスト）は、見つかった穴を実際の攻撃と同じ手順で試し、本当に悪用できるかを確かめるものです。nodeでは、まずコード診断で全体を洗い出し、必要な場合に疑似攻撃テストで確かめます。",
+      },
+      {
+        question: "AIで作ったアプリ（バイブコーディング）には、どんな危険がありますか？",
+        answer:
+          "AIが書いたコードは動きますが、安全かどうかまでは確かめられていないことが多くあります。よく見つかるのは、データベースの読み書きの制限（SupabaseのRLSなど）が無い、APIキーが画面のコードに含まれている、ログインの確認が一部の画面で抜けている、といった問題です。",
+      },
+      {
+        question: "どの技術で作ったアプリに対応していますか？",
+        answer:
+          "Next.js、Supabase、AWS Amplify、Cloudflare、WordPressで作ったWebアプリに対応しています。それ以外の技術でも、ソースコードの診断はご相談いただけます。スマートフォンのアプリは、現在は対象外です。",
+      },
+      {
+        question: "どのような基準で診断しますか？",
+        answer:
+          "OWASP Top 10、OWASP ASVS、OWASP API Security Top 10、IPA「安全なウェブサイトの作り方」、CWE（脆弱性の種類の分類）などの公開された基準をもとに評価します。レポートには、参考にした基準の名前を明記します。",
+      },
       {
         question: "疑似攻撃テストで、本番のサービスが止まることはありませんか？",
         answer:

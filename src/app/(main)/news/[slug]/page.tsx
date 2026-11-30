@@ -7,6 +7,8 @@ import SiteFooter from "../../_components/SiteFooter";
 import SiteHeader from "../../_components/SiteHeader";
 import { getNewsPost, newsPosts } from "../../_data/news";
 import styles from "../../test.module.css";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd, newsArticleJsonLd, pageMetadata } from "@/lib/seo";
 
 type NewsPageProps = {
   params: Promise<{ slug: string }>;
@@ -21,10 +23,12 @@ export async function generateMetadata({ params }: NewsPageProps): Promise<Metad
   const post = getNewsPost(slug);
   if (!post) return {};
 
-  return {
+  return pageMetadata({
     title: `${post.title} | 合同会社node`,
     description: post.body[0],
-  };
+    path: `/news/${post.slug}`,
+    type: "article",
+  });
 }
 
 export default async function NewsArticlePage({ params }: NewsPageProps) {
@@ -41,6 +45,16 @@ export default async function NewsArticlePage({ params }: NewsPageProps) {
       <div className={styles.heroWhiteBackdrop} data-hero-backdrop aria-hidden="true" />
       <ParticleField heroOnly compactOnMobile />
       <SiteHeader />
+      <JsonLd
+        data={[
+          newsArticleJsonLd(post),
+          breadcrumbJsonLd([
+            { name: "TOP", path: "/" },
+            { name: "お知らせ", path: "/news" },
+            { name: post.title, path: `/news/${post.slug}` },
+          ]),
+        ]}
+      />
 
       <section className={`${styles.detailHero} ${styles.companyHero} ${styles.articleHero}`}>
         <div className={styles.breadcrumbs}>
