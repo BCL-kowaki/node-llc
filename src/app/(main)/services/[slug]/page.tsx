@@ -279,6 +279,24 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
         </section>
       )}
 
+      {service.sample && (
+        <section className={styles.demoSection}>
+          <div className={styles.detailSectionHeading}>
+            <p className={styles.sectionLabel}>SAMPLE</p>
+            <h2>{service.sample.title}。</h2>
+            <p>{service.sample.description}</p>
+          </div>
+          <a
+            href={service.sample.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.primaryButton}
+          >
+            見本を見る（別タブで開きます） <b aria-hidden="true">{"↗\uFE0E"}</b>
+          </a>
+        </section>
+      )}
+
       <section className={styles.fitSection}>
         <div className={styles.fitBox}>
           <p className={styles.sectionLabel}>GOOD FIT FOR</p>

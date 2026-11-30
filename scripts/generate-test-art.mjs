@@ -12,6 +12,7 @@ const serviceArt = {
   "line-harness": ["#d7f6e6", "#14b86b", "#073d28", "line"],
   "video-production": ["#dceef6", "#2296c6", "#073a53", "video"],
   "ai-enablement": ["#d7f4ee", "#20a486", "#073f38", "ai"],
+  "security-diagnosis": ["#f9dcea", "#c2357a", "#4a1030", "security"],
 };
 
 const approachArt = {
@@ -53,6 +54,7 @@ function serviceSvg(background, accent, ink, motif) {
     line: `<path d="M170 250Q170 170 260 170H620Q710 170 710 250V390Q710 470 620 470H390L270 565V470H260Q170 470 170 390Z" fill="#fff" stroke="${accent}" stroke-width="16"/><circle cx="325" cy="320" r="25" fill="${accent}"/><circle cx="440" cy="320" r="25" fill="${accent}"/><circle cx="555" cy="320" r="25" fill="${accent}"/><path d="M770 480L980 350" stroke="${ink}" stroke-width="22" stroke-linecap="round"/><circle cx="1010" cy="330" r="28" fill="${ink}"/>`,
     video: `<rect x="160" y="180" width="575" height="360" rx="32" fill="#fff" stroke="${ink}" stroke-width="16"/><path d="M205 250H690" stroke="${ink}" stroke-width="12"/><path d="M395 275L395 445L565 360Z" fill="${accent}"/><path d="M235 610H920" stroke="${accent}" stroke-width="20" stroke-linecap="round"/><path d="M280 585V635M390 585V635M500 585V635M610 585V635M720 585V635" stroke="${ink}" stroke-width="8"/>`,
     ai: `<circle cx="430" cy="365" r="155" fill="${accent}" opacity=".9"/><circle cx="430" cy="365" r="72" fill="#fff"/><path d="M430 210V120M430 610V520M275 365H185M675 365H585M320 255L255 190M540 475L605 540M320 475L255 540M540 255L605 190" stroke="${ink}" stroke-width="16" stroke-linecap="round"/><circle cx="430" cy="120" r="18" fill="${ink}"/><circle cx="185" cy="365" r="18" fill="${ink}"/><circle cx="605" cy="540" r="18" fill="${ink}"/>`,
+    security: `<path d="M430 150L640 225V380Q640 535 430 610Q220 535 220 380V225Z" fill="#fff" stroke="${ink}" stroke-width="16" stroke-linejoin="round"/><path d="M430 215L580 268V380Q580 490 430 548Z" fill="${accent}" opacity=".85"/><path d="M335 380L405 450L535 315" fill="none" stroke="${ink}" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><circle cx="760" cy="300" r="60" fill="none" stroke="${accent}" stroke-width="18"/><path d="M803 343L880 420" stroke="${ink}" stroke-width="22" stroke-linecap="round"/>`,
   };
   return svgFrame(w, h, background, accent, ink, `${common}${motifs[motif]}`);
 }

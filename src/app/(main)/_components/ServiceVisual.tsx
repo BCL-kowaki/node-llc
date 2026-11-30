@@ -6,6 +6,7 @@ import {
   faComments,
   faGlobe,
   faHandshake,
+  faShieldHalved,
   faVideo,
 } from "@fortawesome/free-solid-svg-icons";
 import Image from "next/image";
@@ -26,6 +27,7 @@ const serviceIcons = {
   "line-harness": faComments,
   "video-production": faVideo,
   "ai-enablement": faBrain,
+  "security-diagnosis": faShieldHalved,
 };
 
 export default function ServiceVisual({ service, compact = false }: { service: Service; compact?: boolean }) {
