@@ -11,7 +11,7 @@ import DemoShowcase from "../../_components/DemoShowcase";
 import ParticleField from "../../_components/ParticleField";
 import SiteFooter from "../../_components/SiteFooter";
 import SiteHeader from "../../_components/SiteHeader";
-import { getService, services } from "../../_data/services";
+import { getService, services, type ServiceFocus } from "../../_data/services";
 import styles from "../../test.module.css";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd, faqJsonLd, pageMetadata, serviceJsonLd, serviceOgImage } from "@/lib/seo";
@@ -36,6 +36,37 @@ function hexToRgb(hex: string): [number, number, number] {
     parseInt(value.slice(2, 4), 16),
     parseInt(value.slice(4, 6), 16),
   ];
+}
+
+// 番号つきの観点一覧(「確認する分野」「よくある問題」などで共通の見た目)
+function FocusSection({ focus }: { focus: ServiceFocus }) {
+  return (
+    <section className={styles.focusSection}>
+      <div className={styles.detailSectionHeading}>
+        <p className={styles.sectionLabel}>{focus.label}</p>
+        {/* 見出しの「\n」は、スマホでだけ改行する位置 */}
+        <h2>
+          {focus.heading.split("\n").map((part, index) => (
+            <span key={part}>
+              {index > 0 && <br className={styles.spBreak} />}
+              {part}
+            </span>
+          ))}
+        </h2>
+        <p>{focus.lead}</p>
+      </div>
+      <ol className={styles.focusList}>
+        {focus.items.map((item, index) => (
+          <li key={item.title}>
+            <span>{String(index + 1).padStart(2, "0")}</span>
+            <h3>{item.title}</h3>
+            <p>{item.description}</p>
+            {item.note && <small>{item.note}</small>}
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
 }
 
 export function generateStaticParams() {
@@ -192,6 +223,8 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
         </ul>
       </section>
 
+      {service.risks && <FocusSection focus={service.risks} />}
+
       <section className={styles.supportSection}>
         <div className={styles.detailSectionHeading}>
           <p className={styles.sectionLabel}>SUPPORT</p>
@@ -215,25 +248,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
         </div>
       </section>
 
-      {service.focus && (
-        <section className={styles.focusSection}>
-          <div className={styles.detailSectionHeading}>
-            <p className={styles.sectionLabel}>{service.focus.label}</p>
-            <h2>{service.focus.heading}</h2>
-            <p>{service.focus.lead}</p>
-          </div>
-          <ol className={styles.focusList}>
-            {service.focus.items.map((item, index) => (
-              <li key={item.title}>
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                <h3>{item.title}</h3>
-                <p>{item.description}</p>
-                {item.note && <small>{item.note}</small>}
-              </li>
-            ))}
-          </ol>
-        </section>
-      )}
+      {service.focus && <FocusSection focus={service.focus} />}
 
       <section className={styles.deliverablesSection}>
         <div>

@@ -1,6 +1,6 @@
 // AI向けの案内(llms.txt / llms-full.txt)の本文を、サービスと会社のデータから組み立てる。
 // ページ本文と二重管理しないよう、表示に使うデータをそのまま使う
-import { services, type Service } from "@/app/(main)/_data/services";
+import { services, type Service, type ServiceFocus } from "@/app/(main)/_data/services";
 import { newsPosts } from "@/app/(main)/_data/news";
 import { priceLabel } from "./price";
 import { COMPANY } from "./seo";
@@ -62,11 +62,15 @@ function serviceDetail(service: Service) {
   const steps = (items: Array<{ title: string; description: string }>) =>
     items.map((item, i) => `${i + 1}. ${item.title}: ${item.description}`).join("\n");
 
-  const focus = service.focus
-    ? `\n### ${service.focus.heading.replace(/。$/, "")}\n\n${service.focus.lead}\n\n${service.focus.items
-        .map((item) => `- ${item.title}: ${item.description}${item.note ? `（基準: ${item.note}）` : ""}`)
-        .join("\n")}\n`
-    : "";
+  // 番号つきの観点一覧を Markdown にする。注記の意味は節ごとに違うため見出しを渡す
+  const focusBlock = (focus: ServiceFocus | undefined, noteLabel: string) =>
+    focus
+      ? `\n### ${focus.heading.replace(/\n/g, "").replace(/ /g, " ").replace(/。$/, "")}\n\n${focus.lead}\n\n${focus.items
+          .map((item) => `- ${item.title}: ${item.description}${item.note ? `（${noteLabel}: ${item.note}）` : ""}`)
+          .join("\n")}\n`
+      : "";
+  const focus = focusBlock(service.focus, "基準");
+  const risks = focusBlock(service.risks, "診断する分野");
   const sample = service.sample ? `\n### 見本\n\n- [${service.sample.title}](${service.sample.url}): ${service.sample.description}\n` : "";
 
   return `## ${service.title}
@@ -80,7 +84,7 @@ ${service.overview}
 ### こんな課題に
 
 ${list(service.pains)}
-
+${risks}
 ### 支援内容
 
 ${steps(service.supports)}
