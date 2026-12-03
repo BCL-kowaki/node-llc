@@ -41,3 +41,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Next.js の開発サーバーが自動で作る、AIエージェント向けの案内
+/AGENTS.md
