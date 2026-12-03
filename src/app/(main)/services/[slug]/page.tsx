@@ -158,6 +158,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
               <small>税別</small>
               <Link href="/price">料金一覧を見る {"↗︎"}</Link>
             </p>
+            {service.priceNote && <p className={styles.detailPriceNote}>{service.priceNote}</p>}
             <AnchorButton id="service-contact" className={styles.detailButton}>
               このサービスの丸投げを相談する
               <span aria-hidden="true">{"↘\uFE0E"}</span>

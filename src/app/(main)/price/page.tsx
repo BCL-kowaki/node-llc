@@ -12,7 +12,7 @@ import { phrase } from "@/lib/phrase";
 export const metadata: Metadata = pageMetadata({
   title: "料金 | 合同会社node",
   description:
-    "セキュリティ診断1万円〜、WEBサイト制作10万円〜、LP10万円〜、広告運用 月5万円〜、LINEハーネス導入5万円〜、AI研修 半日5万円〜、動画制作1本2万円〜。合同会社nodeの料金の目安です（税別）。",
+    "セキュリティ診断1万円〜、WEBサイト制作10万円〜、LP10万円〜、広告運用 月5万円〜、LINEハーネス導入 初期費用5万円〜、AI研修 半日5万円〜、動画制作1本2万円〜。合同会社nodeの料金の目安です（税別）。",
   path: "/price",
 });
 
