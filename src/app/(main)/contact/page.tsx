@@ -6,6 +6,7 @@ import ParticleField from "../_components/ParticleField";
 import SiteFooter from "../_components/SiteFooter";
 import SiteHeader from "../_components/SiteHeader";
 import styles from "../test.module.css";
+import { phrase } from "@/lib/phrase";
 
 export const metadata: Metadata = pageMetadata({
   title: "お問い合わせ・無料相談 | 合同会社node",
@@ -30,7 +31,7 @@ export default function ContactPage() {
         </div>
         <p className={styles.detailEnglish}>CONTACT</p>
         <h1>お問い合わせ</h1>
-        <p className={styles.detailLead}>まずは困っていることをそのままお送りください。</p>
+        <p className={styles.detailLead}>{phrase("まずは困っていることをそのままお送りください。")}</p>
       </section>
 
       <section className={styles.contactPageBody}>

@@ -7,6 +7,7 @@ import SiteFooter from "../_components/SiteFooter";
 import SiteHeader from "../_components/SiteHeader";
 import { services } from "../_data/services";
 import styles from "../test.module.css";
+import { phrase } from "@/lib/phrase";
 
 export const metadata: Metadata = pageMetadata({
   title: "料金 | 合同会社node",
@@ -40,7 +41,7 @@ export default function PricePage() {
         </div>
         <p className={styles.detailEnglish}>PRICE</p>
         <h1>料金</h1>
-        <p className={styles.detailLead}>まずは小さく、明朗な価格から始められます。</p>
+        <p className={styles.detailLead}>{phrase("まずは小さく、明朗な価格から始められます。")}</p>
       </section>
 
       <section className={styles.priceSection}>

@@ -9,6 +9,7 @@ import SiteFooter from "../_components/SiteFooter";
 import SiteHeader from "../_components/SiteHeader";
 import { works } from "../_data/works";
 import styles from "../test.module.css";
+import { phrase } from "@/lib/phrase";
 
 export const metadata: Metadata = pageMetadata({
   title: "参画プロジェクト | 合同会社node",
@@ -40,7 +41,7 @@ export default function ParticipationPage() {
           プロジェクト
         </h1>
         <p className={styles.detailLead}>
-          nodeがチームの一員として参画し、いま一緒に前へ進めているプロジェクトです。
+          {phrase("nodeがチームの一員として参画し、いま一緒に前へ進めているプロジェクトです。")}
         </p>
       </section>
 

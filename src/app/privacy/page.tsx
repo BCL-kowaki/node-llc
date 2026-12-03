@@ -47,7 +47,7 @@ export default function PrivacyPage() {
             <ul className="list-disc list-inside mt-3 space-y-1">
               <li>お問い合わせへの回答・対応</li>
               <li>当社サービスに関する情報のご案内</li>
-              <li>コスト削減診断のご案内、および電話等によるご案内・ご説明</li>
+              <li>電話等によるご案内・ご説明</li>
               <li>サービスの提供・改善</li>
               <li>契約の履行・管理</li>
             </ul>

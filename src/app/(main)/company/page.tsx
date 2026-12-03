@@ -8,6 +8,7 @@ import ParticleField from "../_components/ParticleField";
 import SiteFooter from "../_components/SiteFooter";
 import SiteHeader from "../_components/SiteHeader";
 import styles from "../test.module.css";
+import { phrase } from "@/lib/phrase";
 
 // 粒子の色(MESSAGEセクションでも色を変えず、青のまま見せる)
 const PARTICLE_BLUE: [number, number, number] = [30, 92, 190];
@@ -35,9 +36,7 @@ export default function CompanyPage() {
         </div>
         <p className={styles.detailEnglish}>COMPANY</p>
         <h1>会社概要</h1>
-        <p className={styles.detailLead}>
-          その課題、丸投げで。福岡から、全国へ。
-        </p>
+        <p className={styles.detailLead}>{phrase("その課題、丸投げで。福岡から、全国へ。")}</p>
       </section>
 
       <section id="company" className={styles.companySection} data-particle-statement>

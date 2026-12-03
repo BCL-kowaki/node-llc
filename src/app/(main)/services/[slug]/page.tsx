@@ -16,6 +16,7 @@ import styles from "../../test.module.css";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd, faqJsonLd, pageMetadata, serviceJsonLd, serviceOgImage } from "@/lib/seo";
 import { getNoteArticles, NOTE_PROFILE_URL } from "@/lib/note";
+import { phrase } from "@/lib/phrase";
 
 type AccentStyle = CSSProperties & {
   "--service-accent": string;
@@ -142,7 +143,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                 <span key={part}>{part}</span>
               ))}
             </h1>
-            <p className={styles.detailLead}>{service.lead}</p>
+            <p className={styles.detailLead}>{phrase(service.lead)}</p>
             <p className={styles.detailDescription}>{service.description}</p>
             {/* 料金の目安(税別)。詳細と注意書きは料金ページにまとめる */}
             <p className={styles.detailPrice}>

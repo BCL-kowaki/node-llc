@@ -1278,6 +1278,9 @@
   font-weight: 700;
   letter-spacing: -0.035em;
   line-height: 1.55;
+  /* 文節の区切り(<wbr>、lib/phrase.tsx)でだけ折り返す。長すぎる語は枠内で折る */
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
 .detailDescription {
@@ -2488,8 +2491,7 @@
   /* スマホの見出しは語の途中で切らず、文節の切れ目で折り返す(対応ブラウザのみ) */
   .site h1,
   .site h2,
-  .site h3,
-  .detailLead {
+  .site h3 {
     word-break: auto-phrase;
   }
 

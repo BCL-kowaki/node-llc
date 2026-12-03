@@ -7,6 +7,7 @@ import SiteFooter from "../_components/SiteFooter";
 import SiteHeader from "../_components/SiteHeader";
 import { newsPosts } from "../_data/news";
 import styles from "../test.module.css";
+import { phrase } from "@/lib/phrase";
 
 export const metadata: Metadata = pageMetadata({
   title: "お知らせ | 合同会社node",
@@ -31,7 +32,7 @@ export default function NewsPage() {
         </div>
         <p className={styles.detailEnglish}>NEWS</p>
         <h1>お知らせ</h1>
-        <p className={styles.detailLead}>nodeからの公式なお知らせをお届けします。</p>
+        <p className={styles.detailLead}>{phrase("nodeからの公式なお知らせをお届けします。")}</p>
       </section>
 
       <section className={styles.newsSection}>
