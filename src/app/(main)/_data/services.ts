@@ -607,7 +607,7 @@ export const services: Service[] = [
     ],
     prices: [
       { label: "AI研修", amount: "ASK", note: "講義の内容や時間、準備の量をうかがってお見積もりします。" },
-      { label: "伴走支援", amount: "ASK", note: "対象の業務と期間をうかがってお見積もりします。" },
+      { label: "AIエージェント導入支援", amount: "ASK", note: "対象の業務と期間をうかがってお見積もりします。" },
     ],
     related: ["system-development", "security-diagnosis"],
     updatedAt: "2026-12-03",

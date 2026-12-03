@@ -3388,8 +3388,15 @@
 }
 
 .detailPrice small {
+  /* 「（個別お見積もり）」などを途中で切らず、ひとまとまりで折り返す */
+  display: inline-block;
   color: rgba(20, 20, 20, 0.66);
   font-size: 12px;
+}
+
+/* 項目名と金額のあいだのすき間(inline-blockで末尾の空白が消えるため) */
+.detailPrice span > small:first-child {
+  margin-right: 6px;
 }
 
 .detailPrice a {
