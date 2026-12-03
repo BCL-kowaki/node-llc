@@ -3848,3 +3848,12 @@
     gap: 4px;
   }
 }
+
+/* サービスページの料金の補足(見積もりになる条件など) */
+.detailPriceNote {
+  max-width: 770px;
+  margin: 14px 0 0;
+  color: rgba(20, 20, 20, 0.6);
+  font-size: 13px;
+  line-height: 1.8;
+}
