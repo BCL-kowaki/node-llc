@@ -48,7 +48,7 @@ export default function PricePage() {
         <p className={styles.sectionLabel}>PRICE LIST</p>
         <h2>料金の目安</h2>
         <p className={styles.priceIntro}>
-          AIを使って制作・開発の工程を短くし、少人数で動くことで、営業や管理にかかる費用を抑えています。その分を価格に反映し、必要なものから小さく始められるようにしています。
+          AIを使って制作・開発の工程を短くし、営業や管理にかかる費用を抑えています。その分を価格に反映し、必要なものから小さく始められるようにしています。
         </p>
 
         <div className={styles.priceList}>
