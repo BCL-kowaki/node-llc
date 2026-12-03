@@ -24,11 +24,11 @@ export function getSitePages(): SitePage[] {
 
   return [
     { path: "/", lastModified: latest(["2026-12-01", servicesUpdated]) },
-    { path: "/company", lastModified: "2026-12-01" },
-    { path: "/contact", lastModified: "2026-12-01" },
-    { path: "/participation", lastModified: "2026-12-01" },
-    { path: "/price", lastModified: latest(["2026-12-01", servicesUpdated]) },
-    { path: "/privacy", lastModified: "2026-12-01" },
+    { path: "/company", lastModified: "2026-12-03" },
+    { path: "/contact", lastModified: "2026-12-03" },
+    { path: "/participation", lastModified: "2026-12-03" },
+    { path: "/price", lastModified: latest(["2026-12-03", servicesUpdated]) },
+    { path: "/privacy", lastModified: "2026-12-03" },
     { path: "/tokushoho", lastModified: "2026-12-01" },
     { path: "/services/web-production/demos", lastModified: "2026-12-01" },
     ...services.map((service) => ({ path: `/services/${service.slug}`, lastModified: service.updatedAt })),

@@ -135,7 +135,7 @@ export const services: Service[] = [
     ],
     prices: [{ label: "伴走支援", amount: "ASK", note: "関わり方と期間をうかがってお見積もりします。" }],
     related: ["system-development", "ai-enablement"],
-    updatedAt: "2026-12-01",
+    updatedAt: "2026-12-03",
   },
   {
     number: "02",
@@ -207,7 +207,7 @@ export const services: Service[] = [
     ],
     prices: [{ label: "システム開発", amount: "ASK", note: "必要な機能と規模をうかがってお見積もりします。" }],
     related: ["fde-partner", "security-diagnosis"],
-    updatedAt: "2026-12-01",
+    updatedAt: "2026-12-03",
   },
   {
     number: "03",
@@ -305,7 +305,7 @@ export const services: Service[] = [
       { label: "LP（1ページ）", amount: "10万円〜" },
     ],
     related: ["advertising-operations", "video-production"],
-    updatedAt: "2026-12-01",
+    updatedAt: "2026-12-03",
   },
   {
     number: "04",
@@ -356,7 +356,7 @@ export const services: Service[] = [
       },
     ],
     related: ["web-production", "video-production"],
-    updatedAt: "2026-12-01",
+    updatedAt: "2026-12-03",
   },
   {
     number: "05",
@@ -505,7 +505,7 @@ export const services: Service[] = [
     ],
     noteKeywords: ["LINEハーネス", "L Harness", "Lハーネス"],
     related: ["system-development", "advertising-operations"],
-    updatedAt: "2026-12-02",
+    updatedAt: "2026-12-03",
   },
   {
     number: "06",
@@ -550,7 +550,7 @@ export const services: Service[] = [
     ],
     prices: [{ label: "動画制作", amount: "1本2万円〜" }],
     related: ["web-production", "advertising-operations"],
-    updatedAt: "2026-12-01",
+    updatedAt: "2026-12-03",
   },
   {
     number: "07",
@@ -598,7 +598,7 @@ export const services: Service[] = [
       { label: "伴走支援", amount: "ASK", note: "対象の業務と期間をうかがってお見積もりします。" },
     ],
     related: ["system-development", "security-diagnosis"],
-    updatedAt: "2026-12-01",
+    updatedAt: "2026-12-03",
   },
   {
     number: "08",
@@ -827,7 +827,7 @@ export const services: Service[] = [
     ],
     noteKeywords: ["セキュリティ", "脆弱性", "バイブコーディング", "AI駆動開発", "RLS", "情報漏えい", "情報漏洩"],
     related: ["system-development", "ai-enablement"],
-    updatedAt: "2026-12-02",
+    updatedAt: "2026-12-03",
   },
 ];
 
