@@ -89,6 +89,8 @@ export type Service = {
   related: string[];
   /** ページの内容を最後に変えた日(YYYY-MM-DD)。sitemap.xml の更新日になるので、文言を変えたら更新する */
   updatedAt: string;
+  /** サービスに関連する解説ページ(例: LINEハーネスの始め方ガイド)。メインビジュアルの説明文の下にリンクを出す */
+  guide?: { href: string; label: string };
 };
 
 export const services: Service[] = [
@@ -506,6 +508,7 @@ export const services: Service[] = [
     noteKeywords: ["LINEハーネス", "L Harness", "Lハーネス"],
     related: ["system-development", "advertising-operations"],
     updatedAt: "2026-12-03",
+    guide: { href: "/services/line-harness/guide", label: "LINEハーネスの始め方ガイドを読む" },
   },
   {
     number: "06",

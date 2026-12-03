@@ -145,6 +145,11 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
             </h1>
             <p className={styles.detailLead}>{phrase(service.lead)}</p>
             <p className={styles.detailDescription}>{service.description}</p>
+            {service.guide && (
+              <Link href={service.guide.href} className={styles.guideTextLink}>
+                {service.guide.label} <b aria-hidden="true">{"↗\uFE0E"}</b>
+              </Link>
+            )}
             {/* 料金の目安(税別)。詳細と注意書きは料金ページにまとめる */}
             <p className={styles.detailPrice}>
               <span>PRICE</span>

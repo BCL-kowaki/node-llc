@@ -47,6 +47,7 @@ ${serviceLines}
 - [料金](${SITE_URL}/price): 全サービスの料金の目安（税別）
 - [お問い合わせ](${SITE_URL}/contact): 相談・見積もりの依頼
 - [参画プロジェクト](${SITE_URL}/participation): 参画しているプロジェクト
+- [LINEハーネスの始め方ガイド](${SITE_URL}/services/line-harness/guide): LINEハーネス（L Harness）の2つの始め方、設置の手順、最初の設定、費用の注意点
 
 ## Optional
 

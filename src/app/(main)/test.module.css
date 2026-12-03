@@ -1261,13 +1261,15 @@
 .detailHero h1 {
   max-width: 820px;
   margin: auto 0 28px;
-  /* トップページのh1に合わせる(PC 72px / スマホは800px以下で36px) */
-  font-size: 72px;
+  /* トップページのh1に合わせる(PC 72px / スマホは800px以下で36px)。
+     幅1340px未満のPCでは「LINEハーネス」が1行に収まるよう少しだけ縮める */
+  font-size: min(72px, calc(5.4vw - 2px));
   font-weight: 800;
 }
 
+/* サービス名は「FDE伴走/パートナー」のような区切りごとに折り返す(PCでも語の途中で切らない) */
 .detailHero h1 span {
-  display: inline;
+  display: inline-block;
 }
 
 .detailLead {
@@ -3584,5 +3586,170 @@
 
   .noteColumnList {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ===== LINEハーネスの始め方ガイド(/services/line-harness/guide) ===== */
+/* 開発元ではないことや、情報の確認日などの補足 */
+.guideNotice {
+  max-width: 770px;
+  margin: 26px 0 0;
+  color: rgba(20, 20, 20, 0.55);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.guideTextLink {
+  /* 縦並びの枠の中でも、文字の長さの幅にする */
+  align-self: flex-start;
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 6px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* 2つの始め方の比較 */
+.guideWays {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 40px);
+}
+
+.guideWays article {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: clamp(28px, 4vw, 48px);
+  border-top: 4px solid var(--service-accent);
+  background: var(--paper);
+}
+
+.guideWays article > span {
+  color: var(--service-accent);
+  font-family: var(--font-heading), sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.guideWays h3 {
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: -0.04em;
+  line-height: 1.3;
+}
+
+.guideWays article > p {
+  margin: 0;
+  color: rgba(20, 20, 20, 0.7);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.guideWays dl {
+  margin: 8px 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.guideWays dl > div {
+  display: grid;
+  grid-template-columns: 9em 1fr;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.guideWays dt {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.guideWays dd {
+  margin: 0;
+  color: rgba(20, 20, 20, 0.7);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* 設置の3つの手順。説明が長いので、PCは3列、狭い画面は1列にする */
+.detailProcessList.guideSteps {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 1080px) {
+  .detailProcessList.guideSteps {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 設置コマンドの表示枠 */
+.guideCode {
+  margin: 4px 0 0;
+  overflow-x: auto;
+  padding: 14px 16px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: #f6f5f1;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.guideCode code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  white-space: pre;
+}
+
+/* 公式情報へのリンク一覧(「このような方へ」の枠の中) */
+.fitBox ul.guideLinks li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px;
+  padding: 16px 0;
+}
+
+.guideLinks a {
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.fitBox ul.guideLinks li > span {
+  display: block;
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: none;
+  color: rgba(20, 20, 20, 0.6);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.guideChecked {
+  margin: 24px 0 0;
+  color: rgba(20, 20, 20, 0.6);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+@media (max-width: 800px) {
+  .guideWays {
+    grid-template-columns: 1fr;
+  }
+
+  .guideWays h3 {
+    font-size: 22px;
+  }
+
+  .guideWays dl > div {
+    grid-template-columns: 1fr;
+    gap: 4px;
   }
 }

@@ -10,6 +10,7 @@ const MARKDOWN_PAGE_SOURCES = [
   "/tokushoho",
   "/services/:slug",
   "/services/web-production/demos",
+  "/services/line-harness/guide",
   "/news",
   "/news/:slug",
 ];

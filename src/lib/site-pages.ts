@@ -31,6 +31,7 @@ export function getSitePages(): SitePage[] {
     { path: "/privacy", lastModified: "2026-12-03" },
     { path: "/tokushoho", lastModified: "2026-12-01" },
     { path: "/services/web-production/demos", lastModified: "2026-12-01" },
+    { path: "/services/line-harness/guide", lastModified: "2026-12-03" },
     ...services.map((service) => ({ path: `/services/${service.slug}`, lastModified: service.updatedAt })),
     { path: "/news", lastModified: latest(["2026-12-01", newsUpdated]) },
     ...newsPosts.map((post) => ({ path: `/news/${post.slug}`, lastModified: post.dateISO })),
