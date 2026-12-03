@@ -2761,6 +2761,15 @@
   color: var(--coral);
 }
 
+/* スパム対策の見えない入力欄。display:none だと無視するボットがいるため画面外に出す */
+.formTrap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 /* ===== お知らせ一覧 ===== */
 .newsSection {
   padding: 20px clamp(24px, 7vw, 100px) 110px;

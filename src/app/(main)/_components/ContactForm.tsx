@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import styles from "../test.module.css";
 
 // WebMCP の宣言的API用の属性(Reactの型定義に未収録のため別定義にする)。
@@ -25,6 +25,9 @@ function trackLead() {
   window.gtag?.("event", "generate_lead", { form_id: "contact" });
 }
 
+// 画面を開いてからこの時間より早い送信は、人の入力ではないとみなす
+const MIN_FILL_MS = 3000;
+
 export default function ContactForm() {
   const [formData, setFormData] = useState({
     name: "",
@@ -33,10 +36,27 @@ export default function ContactForm() {
     message: "",
   });
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  // スパム対策: 人には見えない入力欄(ハニーポット)と、フォームを表示した時刻
+  const honeypotRef = useRef<HTMLInputElement>(null);
+  const shownAtRef = useRef(0);
+
+  useEffect(() => {
+    shownAtRef.current = Date.now();
+  }, []);
 
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
     if (!formData.name || !formData.email || !formData.message) return;
+
+    // ボットと判定したら、送らずに送信完了と同じ表示にする(判定されたことを相手に知らせない)。
+    // 問い合わせの計測(generate_lead)も記録しない
+    const isBot =
+      Boolean(honeypotRef.current?.value) || Date.now() - shownAtRef.current < MIN_FILL_MS;
+    if (isBot) {
+      setStatus("sent");
+      setFormData({ name: "", nameKana: "", email: "", message: "" });
+      return;
+    }
 
     setStatus("sending");
     try {
@@ -107,6 +127,15 @@ export default function ContactForm() {
           onChange={(e) => setFormData({ ...formData, message: e.target.value })}
         />
       </label>
+
+      {/* ハニーポット: 画面外に置いて人には見せず、読み上げ・Tab移動の対象からも外す。
+          AIエージェント向けの入力項目(WebMCP)に出さないよう name は付けない */}
+      <div className={styles.formTrap} aria-hidden="true">
+        <label>
+          ホームページ
+          <input ref={honeypotRef} type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
+        </label>
+      </div>
 
       <button
         type="submit"

@@ -6,11 +6,27 @@
 // 4. 「アクセスできるユーザー」を「全員」に設定してデプロイ
 // 5. 表示されるURLをコピーして、.env.local の NEXT_PUBLIC_GAS_URL に設定
 //
-// ★重要: コードを変更したら「新しいデプロイ」で再デプロイしてください
-//        （「デプロイを編集」ではなく「新しいデプロイ」）
+// ★重要: コードを変更したら「デプロイ」→「デプロイを管理」→ 鉛筆アイコン →
+//        バージョンを「新バージョン」にして「デプロイ」してください。
+//        URL が変わらないため、NEXT_PUBLIC_GAS_URL の変更は不要です。
+//        （「新しいデプロイ」を作ると URL が変わり、環境変数の更新が必要になります）
 
 // 通知先メールアドレス
 var NOTIFICATION_EMAIL = "support@node-llc.com";
+
+// 受け付ける文字数の上限(極端に長い送信はスパムとみなす)
+var MAX_LENGTH = { name: 100, nameKana: 100, email: 254, message: 5000 };
+
+// フォームを通らずに直接送られたスパムを落とす。問題なければ空文字を返す
+function findInvalidReason(data) {
+  if (!data || typeof data !== "object") return "形式が不正";
+  if (!data.name || !data.email || !data.message) return "必須項目が空";
+  for (var key in MAX_LENGTH) {
+    if (data[key] && String(data[key]).length > MAX_LENGTH[key]) return key + " が長すぎる";
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(data.email))) return "メールアドレスの形式が不正";
+  return "";
+}
 
 function doPost(e) {
   try {
@@ -18,10 +34,17 @@ function doPost(e) {
     var rawData = e.postData.contents;
     var data = JSON.parse(rawData);
 
-    var name = data.name || "（未入力）";
-    var nameKana = data.nameKana || "（未入力）";
-    var email = data.email || "（未入力）";
-    var message = data.message || "（未入力）";
+    // 不正な送信は通知メールを送らずに終える(理由は相手に返さない)
+    if (findInvalidReason(data)) {
+      return ContentService
+        .createTextOutput(JSON.stringify({ result: "success" }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+
+    var name = String(data.name);
+    var nameKana = data.nameKana ? String(data.nameKana) : "（未入力）";
+    var email = String(data.email);
+    var message = String(data.message);
 
     // 管理者への通知メール送信
     var subject = "【node】お問い合わせがありました - " + name + "様";
@@ -55,8 +78,9 @@ function doPost(e) {
       // メール送信自体もエラーの場合は何もしない
     }
 
+    // エラーの詳細は管理者メールにだけ送り、送信者には返さない
     return ContentService
-      .createTextOutput(JSON.stringify({ result: "error", message: error.toString() }))
+      .createTextOutput(JSON.stringify({ result: "error" }))
       .setMimeType(ContentService.MimeType.JSON);
   }
 }
