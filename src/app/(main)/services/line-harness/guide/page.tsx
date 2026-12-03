@@ -27,42 +27,72 @@ const OFFICIAL_LINKS = [
   { label: "Harness Wiki — L Harness", url: "https://harness-wiki.pages.dev/line", note: "設置・操作・更新・トラブル解決の手引き" },
 ];
 
+// 2つの始め方。同じ項目で並べて違いを比べられるようにし、nodeのおすすめ(自社設置)を先に置く。
+// 書くのは公式情報で言えることだけ(クラウド版の機能の多い少ないなど、根拠のない比較は書かない)
 const WAYS = [
-  {
-    label: "CLOUD",
-    title: "クラウド版で始める",
-    summary:
-      "開発元が用意したサーバーで使う方法です。Googleアカウントでログインし、自分のLINE公式アカウントのチャネル情報を設定すると、専用の管理画面とデータベースを使えます。",
-    rows: [
-      { term: "必要なもの", detail: "Googleアカウント、LINE公式アカウント" },
-      { term: "サーバーとコマンド", detail: "どちらも不要です。カードの登録も要りません。" },
-      {
-        term: "費用",
-        detail: "クラウド利用料0円の先着枠があります。空き枠と利用条件は公式ページで確認してください。",
-      },
-      { term: "向いている方", detail: "まず試してみたい方、サーバーの管理をしたくない方" },
-    ],
-  },
   {
     label: "SELF-HOSTED",
     title: "自社のCloudflareに設置する",
+    recommended: true,
     summary:
-      "自分のCloudflareアカウントに、管理画面とデータベースを置く方法です。設置用のコマンドを1つ実行し、画面の案内に沿って進めます。",
+      "自社のCloudflareアカウントに、管理画面とデータベースを置く方法です。設置用のコマンドを1つ実行し、画面の案内に沿って進めます。",
     rows: [
-      {
-        term: "必要なもの",
-        detail: "Node.js 22以上とGitが入ったPC、Cloudflareアカウント、LINE公式アカウント",
-      },
-      {
-        term: "サーバーとコマンド",
-        detail: "コマンドの実行と、CloudflareとLINEの管理画面での設定が必要です。",
-      },
+      { term: "データの置き場所", detail: "自社のCloudflareアカウント" },
       {
         term: "費用",
-        detail: "ソフトウェアは0円です。Cloudflareの利用量や独自ドメインの費用は別にかかります。",
+        detail: "ソフトウェアは0円です。Cloudflareの利用量に応じた費用と、独自ドメインの費用がかかります。",
       },
-      { term: "向いている方", detail: "データの置き場所を自分で管理したい方、機能を自由に広げたい方" },
+      {
+        term: "機能の追加・連携",
+        detail: "ソースコードと環境が自社にあるので、機能の追加や外部サービスとの連携を自社の判断で進められます。",
+      },
+      {
+        term: "更新",
+        detail: "更新する時期を自社で選べます。データベースの移行を伴う更新は、手順どおりに作業します。",
+      },
+      { term: "始めるまで", detail: "コマンドの実行と、CloudflareとLINEの管理画面での設定が必要です。" },
+      { term: "向いている方", detail: "顧客データを自社で持ちたい方、長く使い続けたい方、ほかのシステムとつなげたい方" },
     ],
+  },
+  {
+    label: "CLOUD",
+    title: "クラウド版で始める",
+    recommended: false,
+    summary:
+      "開発元が運営する基盤で使う方法です。Googleアカウントでログインし、自分のLINE公式アカウントのチャネル情報を設定すると、専用の管理画面とデータベースを使えます。",
+    rows: [
+      { term: "データの置き場所", detail: "開発元が運営する基盤" },
+      {
+        term: "費用",
+        detail: "クラウド利用料0円の先着枠があります。空き枠と利用条件は、公式ページで確かめる必要があります。",
+      },
+      { term: "機能の追加・連携", detail: "開発元が提供する範囲で使います。" },
+      { term: "更新", detail: "開発元が反映します。" },
+      {
+        term: "始めるまで",
+        detail: "Googleアカウントでログインし、チャネル情報を設定するだけです。サーバーとコマンドは要らず、カードの登録も要りません。",
+      },
+      { term: "向いている方", detail: "まず試してみたい方" },
+    ],
+  },
+];
+
+// 自社設置をおすすめする理由(nodeの考え)
+const REASONS = [
+  {
+    title: "顧客データを自社で持てる",
+    description:
+      "友だちの情報や配信の履歴が、自社のCloudflareアカウントに保存されます。ツールの提供条件の変化に左右されず、自社の資産として持ち続けられます。",
+  },
+  {
+    title: "費用を自社の契約で管理できる",
+    description:
+      "かかる費用はCloudflareの利用量で決まり、自社の契約の中で見通しを立てられます。先着枠の空きを気にする必要もありません。",
+  },
+  {
+    title: "ほかのシステムとつなげやすい",
+    description:
+      "ソースコードと環境が手元にあるので、Webサイトや予約、顧客データとの連携や、機能の追加を自社の判断で進められます。",
   },
 ];
 
@@ -140,7 +170,7 @@ const FAQS = [
   {
     question: "プログラミングの知識がなくても始められますか？",
     answer:
-      "はい。クラウド版なら、サーバーの構築やコマンドの操作は要りません。自社に設置する場合は、ターミナルでコマンドを実行し、CloudflareとLINEの管理画面で設定を進める必要があります。",
+      "はい。クラウド版なら、サーバーの構築やコマンドの操作は要りません。自社のCloudflareに設置する場合は、ターミナルでコマンドを実行し、CloudflareとLINEの管理画面で設定を進める必要がありますが、この作業はnodeに任せることもできます。",
   },
   {
     question: "管理画面にはどこからログインしますか？",
@@ -256,12 +286,17 @@ export default function LineHarnessGuidePage() {
             <br className={styles.spBreak} />
             2通り。
           </h2>
-          <p>どちらも、ソフトウェアの利用料はかかりません。LINE公式アカウントの配信料金は、どちらの方法でも別にかかります。</p>
+          <p>
+            自社のCloudflareに設置するか、開発元のクラウド版を使うかを選べます。どちらもソフトウェアの利用料はかからず、LINE公式アカウントの配信料金はどちらでも別にかかります。
+          </p>
         </div>
         <div className={styles.guideWays}>
           {WAYS.map((way) => (
-            <article key={way.title}>
-              <span>{way.label}</span>
+            <article key={way.title} className={way.recommended ? styles.guideWayRecommended : undefined}>
+              <span>
+                {way.label}
+                {way.recommended && <em>nodeのおすすめ</em>}
+              </span>
               <h3>{way.title}</h3>
               <p>{way.summary}</p>
               <dl>
@@ -274,6 +309,27 @@ export default function LineHarnessGuidePage() {
               </dl>
             </article>
           ))}
+        </div>
+
+        <div className={styles.guideReasons}>
+          <h3>
+            nodeが自社のCloudflareへの
+            <br className={styles.spBreak} />
+            設置をおすすめする理由。
+          </h3>
+          <ol>
+            {REASONS.map((reason, index) => (
+              <li key={reason.title}>
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                <h4>{reason.title}</h4>
+                <p>{reason.description}</p>
+              </li>
+            ))}
+          </ol>
+          <p>
+            自社設置のいちばんの負担は設置と更新の作業です。nodeはCloudflareとLINEの設定から導入後の更新対応までを代行します（5万円〜・税別）。
+            <Link href="/services/line-harness">導入代行の内容を見る {"↗\uFE0E"}</Link>
+          </p>
         </div>
       </section>
 

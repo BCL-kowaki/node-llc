@@ -3676,6 +3676,101 @@
   line-height: 1.8;
 }
 
+/* おすすめの始め方(自社のCloudflareへの設置)を目立たせる */
+.guideWays article.guideWayRecommended {
+  border: 2px solid var(--service-accent);
+  border-top-width: 8px;
+  background: #fff;
+  box-shadow: 0 18px 40px rgba(20, 20, 20, 0.08);
+}
+
+.guideWays article > span em {
+  display: inline-block;
+  margin-left: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--service-accent);
+  color: #fff;
+  font-family: inherit;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  vertical-align: 1px;
+}
+
+/* おすすめする理由 */
+.guideReasons {
+  margin-top: clamp(40px, 6vw, 72px);
+  padding: clamp(28px, 4vw, 48px);
+  border-left: 6px solid var(--service-accent);
+  background: var(--paper);
+}
+
+.guideReasons h3 {
+  margin: 0 0 28px;
+  font-size: 28px;
+  letter-spacing: -0.04em;
+  line-height: 1.35;
+}
+
+.guideReasons ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 40px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guideReasons li > span {
+  color: var(--service-accent);
+  font-family: var(--font-heading), sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.guideReasons h4 {
+  margin: 8px 0 10px;
+  font-size: 19px;
+  letter-spacing: -0.02em;
+  line-height: 1.4;
+  word-break: auto-phrase;
+}
+
+.guideReasons li > p {
+  margin: 0;
+  color: rgba(20, 20, 20, 0.7);
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+.guideReasons > p {
+  margin: 32px 0 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.8;
+}
+
+.guideReasons > p a {
+  display: inline-block;
+  margin-left: 8px;
+  color: var(--ink);
+}
+
+@media (max-width: 800px) {
+  .guideReasons h3 {
+    font-size: 21px;
+  }
+
+  .guideReasons ol {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* 設置の3つの手順。説明が長いので、PCは3列、狭い画面は1列にする */
 .detailProcessList.guideSteps {
   grid-template-columns: repeat(3, minmax(0, 1fr));
