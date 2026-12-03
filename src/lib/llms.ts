@@ -71,7 +71,7 @@ function serviceDetail(service: Service) {
       : "";
   const focus = focusBlock(service.focus, "基準");
   const risks = focusBlock(service.risks, "診断する分野");
-  const sample = service.sample ? `\n### 見本\n\n- [${service.sample.title}](${service.sample.url}): ${service.sample.description}\n` : "";
+  const sample = service.sample ? `\n### 見本\n\n- [${service.sample.title.replace(/\n/g, "")}](${service.sample.url}): ${service.sample.description}\n` : "";
 
   return `## ${service.title}
 
@@ -130,7 +130,7 @@ ${services.map(serviceDetail).join("\n")}
 
 - 表示価格はすべて税別です。「〜」の価格は最小構成の目安です。
 - 広告費、LINE公式アカウントの配信料金、サーバーやドメインなど外部サービスの利用料は別にかかります。
-- 正式な金額は、ヒアリングのあとにお見積書でご提示します。
+- 正式な金額はヒアリングのあとにお見積書でご提示します。
 
 ## 最近のお知らせ
 

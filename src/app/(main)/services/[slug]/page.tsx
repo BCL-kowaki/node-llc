@@ -185,9 +185,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
           <h2>
             手段ではなく<span className={styles.serifPunct}>、</span>
             <br />
-            変化から
-            <br className={styles.spBreak} />
-            設計する。
+            変化から設計する。
           </h2>
           {/* トップページのサービスカードと同じビジュアル
               (PCは左カラム、スマホは見出しの下に表示) */}
@@ -325,7 +323,15 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
         <section className={styles.demoSection}>
           <div className={styles.detailSectionHeading}>
             <p className={styles.sectionLabel}>SAMPLE</p>
-            <h2>{service.sample.title}。</h2>
+            <h2>
+              {service.sample.title.split("\n").map((part, index) => (
+                <span key={part}>
+                  {index > 0 && <br className={styles.spBreak} />}
+                  {part}
+                </span>
+              ))}
+              。
+            </h2>
             <p>{service.sample.description}</p>
           </div>
           <a
@@ -344,7 +350,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
           <div className={styles.detailSectionHeading}>
             <p className={styles.sectionLabel}>COLUMN</p>
             <h2>関連コラム。</h2>
-            <p>代表の小脇が、noteで実際の事例や調べたことを書いています。</p>
+            <p>代表の小脇がnoteで実際の事例や調べたことを書いています。</p>
           </div>
           <ul className={styles.noteColumnList}>
             {noteArticles.map((article) => (

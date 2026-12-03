@@ -2022,6 +2022,13 @@
   line-height: 1.15;
 }
 
+/* 見出しは語の途中で切らず、文節の切れ目で折り返す(PCの狭いカードでも。対応ブラウザのみ) */
+.site h1,
+.site h2,
+.site h3 {
+  word-break: auto-phrase;
+}
+
 @media (max-width: 1080px) {
   .statementBody,
   .flowHeading,
@@ -2296,12 +2303,14 @@
   .detailSectionHeading h2,
   .companyProfileSection h2,
   .deliverablesSection h2 {
-    font-size: 36px;
+    /* 幅375pxでも1行に9文字(字間2px込み)入るよう、狭い画面では少しだけ縮める。
+       改行は<br>で決めているため、意図しない位置で折り返さないようにする */
+    font-size: min(36px, calc((100vw - 56px) / 9 - 2px));
   }
 
-  /* CONTACTの見出しはPC 48pxに合わせてスマホも一回り小さく */
+  /* CONTACTの見出しはPC 48pxに合わせてスマホも一回り小さく(1行12文字まで入る大きさ) */
   .contactCta h2 {
-    font-size: 24px;
+    font-size: min(24px, calc((100vw - 56px) / 12 - 2px));
   }
 
   /* 中見出し(h3・ボックス見出し)もスマホはサイズ統一 */
@@ -2478,8 +2487,15 @@
 
   /* スマホの見出しは語の途中で切らず、文節の切れ目で折り返す(対応ブラウザのみ) */
   .site h1,
-  .site h2 {
+  .site h2,
+  .site h3,
+  .detailLead {
     word-break: auto-phrase;
+  }
+
+  /* トップのサービスカード名も「LINEハーネス/導入・構築」のような区切りで折り返す */
+  .serviceCard h3 span {
+    display: inline-block;
   }
 
   /* サービス名は「FDE伴走/パートナー」のような区切りごとに折り返す */

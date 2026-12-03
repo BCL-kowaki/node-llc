@@ -137,7 +137,11 @@ export default function TestHomePage() {
                     <span>{service.number}</span>
                     <span>{service.englishTitle}</span>
                   </div>
-                  <h3>{service.title}</h3>
+                  <h3>
+                    {service.titleParts.map((part) => (
+                      <span key={part}>{part}</span>
+                    ))}
+                  </h3>
                   <p>{service.cardCopy}</p>
                   <span className={styles.cardLink}>
                     VIEW SERVICE <b aria-hidden="true">{"↗\uFE0E"}</b>
@@ -155,9 +159,7 @@ export default function TestHomePage() {
           <p className={styles.sectionLabel}>OUR APPROACH</p>
           <div>
             <h2>
-              成果までの
-              <br className={styles.spBreak} />
-              距離を<span className={styles.serifPunct}>、</span>
+              成果までの距離を<span className={styles.serifPunct}>、</span>
               <br />
               短くする。
             </h2>

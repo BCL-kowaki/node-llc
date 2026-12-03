@@ -30,7 +30,7 @@ export default function ContactPage() {
         </div>
         <p className={styles.detailEnglish}>CONTACT</p>
         <h1>お問い合わせ</h1>
-        <p className={styles.detailLead}>まずは、困っていることをそのままお送りください。</p>
+        <p className={styles.detailLead}>まずは困っていることをそのままお送りください。</p>
       </section>
 
       <section className={styles.contactPageBody}>
