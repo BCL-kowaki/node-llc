@@ -129,12 +129,10 @@ export default function ContactForm() {
       </label>
 
       {/* ハニーポット: 画面外に置いて人には見せず、読み上げ・Tab移動の対象からも外す。
-          AIエージェント向けの入力項目(WebMCP)に出さないよう name は付けない */}
+          AIエージェント向けの入力項目(WebMCP)に出さないよう name は付けない。
+          Markdown出力(AI向け)の本文に混ざらないよう、見出しの文字も置かない */}
       <div className={styles.formTrap} aria-hidden="true">
-        <label>
-          ホームページ
-          <input ref={honeypotRef} type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
-        </label>
+        <input ref={honeypotRef} type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
       </div>
 
       <button
